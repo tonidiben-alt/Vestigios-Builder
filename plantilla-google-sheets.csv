@@ -1,0 +1,64 @@
+Banda,Nombre,Tipo,Coste ,Max,Mov,Atq,Imp,Res,Her,Disparo,Habilidades,Equipo_y_coste
+Elfos,Noble,Héroe,12,99,4,5,4+,4+,3,No,Preciso,"Armadura:1, Escudo:2, Lanza:1"
+Elfos,Maestro,Héroe,13,99,4,4,3+,4+,3,No,Preciso,"Armadura:1, 2 Armas:1, Fuerza:2"
+Elfos,Guardabosques,Héroe,14,99,4,4,4+,4+,3,Si,"Arco, Destreza, Preciso",
+Elfos,Hechicero,Héroe,12,1,4,4,4+,4+,3,Si,"Hechizos, Preciso",
+Elfos,Guerrero,Esbirro,8,99,4,4,4+,4+,3,No,Preciso,"Armadura:1, Escudo:2, Lanza:1, 2 Armas:1, Fuerza:2"
+Elfos,Arquero,Esbirro,12,99,4,4,4+,4+,3,Si,"Arco, Preciso",
+Elfos,Bailarín,Esbirro,15,99,5,5,4+,4+,3,No,"Esquiva, Preciso",
+Humanos,Veterano,Héroe,12,99,4,5,4+,4+,4,No,Talento,"Armadura:1, Escudo:2"
+Humanos,Duelista,Héroe,13,99,4,4,3+,4+,4,No,Talento,"Armadura:1, 2 Armas:1, Fuerza:2"
+Humanos,Vigilante,Héroe,13,99,4,4,4+,4+,4,Si,Talento,"Arco:0, Ballesta:1, Pistola:1"
+Humanos,Mago,Héroe,12,1,4,4,4+,4+,4,Si,"Hechizos, Talento",
+Humanos,Clérigo,Héroe,12,1,4,4,4+,4+,4,Si,"Plegarias, Talento","Armadura:1, Escudo:2"
+Humanos,Soldado,Esbirro,9,99,4,4,4+,4+,4,No,,"Armadura:1, Escudo:2, Lanza:1, 2 Armas:1, Fuerza:2"
+Humanos,Exaltado,Esbirro,11,99,5,5,4+,4+,4,No,Furia,
+Humanos,Tirador,Esbirro,11,99,4,4,4+,4+,4,Si,,"Arco:0, Ballesta:1"
+Humanos,Perro,Esbirro,6,4,6,3,4+,5+,3,No,"Ajeno, Inferior, Presa, Terrestre",
+Orcos,Jefe,Héroe,12,99,4,6,5+,4+,4,No,Brutal,"Armadura:1, Escudo:2"
+Orcos,Campeón,Héroe,14,99,4,5,4+,4+,4,No,Brutal,"Armadura:1, 2 Armas:1, Fuerza:2"
+Orcos,Chamán,Héroe,12,1,4,5,5+,4+,4,Si,"Brutal, Hechizos, Plegarias",
+Orcos,Guerrero,Esbirro,10,99,4,5,5+,4+,4,No,Brutal,"Armadura:1, Escudo:2, 2 Armas:1, Fuerza:2"
+Orcos,Goblin,Esbirro,6,99,5,3,4+,5+,3,No,"Escurridizo, Inferior","Lanza:1, Arco:3"
+Orcos,Garrapato,Esbirro,5,4,2D6,1D6,3+,4+,2,No,"Ajeno, Furia, Inferior, Terrestre, Torpe",
+Orcos,Troll,Esbirro,20,1,4,5,4+,4+,5,No,"Ajeno, Fuerza, Monstruo, Regeneración",
+Enanos,Señor,Héroe,12,99,3,5,4+,4+,4,No,"Duro, Firme","Armadura:1, Escudo:2"
+Enanos,Élite,Héroe,15,99,3,4,3+,4+,4,No,"Duro, Firme, Fuerza",Armadura:1
+Enanos,Matador,Héroe,14,99,3,6,4+,4+,4,No,"Duro, Furia",
+Enanos,Ingeniero,Héroe,14,1,3,4,4+,4+,4,Si,"Duro, Invento","Ballesta:0, Arcabuz:1"
+Enanos,Clérigo,Héroe,12,1,3,4,4+,4+,4,Si,"Duro, Firme, Plegarias","Armadura:1, Escudo:2"
+Enanos,Guerrero,Esbirro,10,99,3,4,4+,4+,4,No,"Duro, Firme","Armadura:1, Escudo:2, Lanza:1, Fuerza:1"
+Enanos,Tirador,Esbirro,12,99,3,4,4+,4+,4,Si,Duro,"Ballesta:0, Arcabuz:1"
+Enanos,Berserk,Esbirro,12,99,4,5,4+,4+,4,No,"Duro, Furia",
+Enanos,Gólem,Esbirro,20,1,4,4,4+,3+,5,No,"Ajeno, Duro, Fuerza, Monstruo, Terrestre, Torpe",
+Hombres Rata,Jefe,Héroe,11,99,5,5,4+,5+,4,No,Escalar,"Armadura:1, Escudo:2"
+Hombres Rata,Alimaña,Héroe,14,99,5,4,3+,5+,4,No,"Escalar, Fuerza",Armadura:1
+Hombres Rata,Asesino,Héroe,13,99,5,5,3+,5+,4,No,"Escalar, Furtivo",
+Hombres Rata,Brujo,Héroe,12,1,5,4,4+,5+,4,Si,"Escalar, Hechizos",
+Hombres Rata,Saqueador,Esbirro,8,99,5,4,4+,5+,4,No,Escalar,"Armadura:1, Escudo:2, Fuerza:2"
+Hombres Rata,Acechador,Esbirro,11,99,5,5,4+,5+,4,No,"Escalar, Furtivo",
+Hombres Rata,Lanzador,Esbirro,10,99,5,4,4+,5+,4,Si,"Escalar, Honda",
+Hombres Rata,Rata,Esbirro,4,4,6,2,4+,5+,2,No,"Ajeno, Escurridizo, Esquiva, Inferior",
+Hombres Rata,Destripahuesos,Esbirro,20,1,5,5,4+,4+,5,No,"Ajeno, Brutal, Fuerza, Monstruo",
+Elfos Oscuros,Déspota,Héroe,12,99,4,5,4+,4+,3,No,Cruel,"Armadura:1, Escudo:2, Veneno:1"
+Elfos Oscuros,Verdugo,Héroe,13,99,4,4,3+,4+,3,No,Cruel,"Armadura:1, 2 Armas:1, Fuerza:2"
+Elfos Oscuros,Cazador,Héroe,14,99,4,4,4+,4+,3,Si,"Ballesta, Cruel",Veneno:1
+Elfos Oscuros,Hierofante,Héroe,12,1,4,4,4+,4+,3,Si,"Cruel, Plegarias",
+Elfos Oscuros,Guardia,Esbirro,8,99,4,4,4+,4+,3,No,Cruel,"Armadura:1, Escudo:2, Lanza:1, 2 Armas:1, Fuerza:2"
+Elfos Oscuros,Bruja,Esbirro,15,99,5,5,4+,4+,3,No,"Cruel, Veneno",
+Elfos Oscuros,Ballestero,Esbirro,13,99,4,4,4+,4+,3,Si,"Ballesta, Cruel",
+Elfos Oscuros,Raptor,Esbirro,9,4,5,4,4+,4+,4,No,"Ajeno, Inferior, Terrestre",
+No Muertos,Vampiro,Héroe,16,99,5,4,3+,4+,4,No,Absorber,"Armadura:1, Infundir:2, Escudo:2, 2 Armas:1, Fuerza:2"
+No Muertos,Tumulario,Héroe,10,99,4,5,4+,4+,4,No,Torpe,"Armadura:1, Escudo:2, 2 Armas:1, Fuerza:2"
+No Muertos,Nigromante,Héroe,10,1,4,4,4+,4+,4,Si,Hechizos,Infundir:2
+No Muertos,Esqueleto,Esbirro,7,99,4,4,4+,4+,4,No,Torpe,"Escudo:2, Lanza:1, Arco:3"
+No Muertos,Ghoul,Esbirro,10,99,5,4,4+,5+,4,No,Absorber,
+No Muertos,Espectro,Esbirro,14,99,5,4,4+,4+,3,No,"Esquiva, Etéreo, Volar",
+No Muertos,Zombi,Esbirro,5,4,4,4,5+,4+,3,No,"Ajeno, Inferior, Torpe",
+No Muertos,Lobo,Esbirro,6,4,6,4,4+,5+,3,No,"Ajeno, Inferior, Torpe, Terrestre",
+Ranas,Bruto,Héroe,15,99,4,5,4+,4+,4,No,"Fuerza, Volar",
+Ranas,Chamán,Héroe,12,2,4,4,4+,5+,4,Si,"Hechizos, Volar",
+Ranas,Rana,Esbirro,8,99,4,4,4+,5+,4,No,Volar,"2 Armas:1, Arco:3"
+Ranas,Explorador,Esbirro,11,99,4,4,4+,5+,4,Si,"Explorar, Honda, Volar",
+Ranas,Ninja,Esbirro,12,99,4,4,3+,5+,4,No,"Veneno, Volar",
+Ranas,Sapo,Esbirro,20,1,4,5,4+,4+,5,No,"Ajeno, Fuerza, Monstruo, Volar",

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestigios - Constructor de Bandas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 4L28.5 18.5L43 24L28.5 29.5L24 44L19.5 29.5L5 24L19.5 18.5L24 4Z" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.16"/>
+            <path d="M24 10C18.5 16 18.5 32 24 38C29.5 32 29.5 16 24 10Z" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+  <div class="brand-text">
+          <div class="brand-title-row">
+            <input
+              id="warbandName"
+              class="warband-name-input"
+              type="text"
+              value="Banda de Humanos"
+              maxlength="60"
+              aria-label="Nombre de la banda"
+              title="Haz clic para cambiar el nombre de la banda"
+            />
+            <span class="game-badge" aria-label="Juego">VESTIGIOS</span>
+          </div>
+          <div class="source-row">
+            <span id="sourceBadge" class="source-badge source-sample" title="Origen actual de los datos">
+             </span>
+            <span id="sourceMeta" class="source-meta"></span>
+          </div>
+        </div>
+
+      <div class="header-actions">
+        <label class="faction-control" for="factionSelect">
+          <span class="budget-label">Banda</span>
+          <select id="factionSelect" class="faction-select" aria-label="Seleccionar banda">
+            <option value="Humanos">Humanos</option>
+          </select>
+        </label>
+
+        <label class="budget-control" for="budgetInput">
+          <span class="budget-label">Presupuesto</span>
+          <span class="budget-input-wrap">
+            <input id="budgetInput" type="number" min="0" max="9999" step="5" value="150" />
+            <span class="budget-unit">mo</span>
+          </span>
+        </label>
+
+        <button id="btnRefreshAll" type="button" class="btn btn-secondary" title="Descargar de nuevo Bandas y Habilidades desde Google Sheets sin caché">
+          <span class="btn-icon" aria-hidden="true">↻</span>
+          <span>Actualizar datos</span>
+        </button>
+<div class="rules-dropdown" id="rulesDropdown">
+  <button type="button" class="btn btn-secondary" id="btnRulesToggle" aria-expanded="false" aria-haspopup="true">
+    REGLAS ▾
+  </button>
+  <div class="rules-menu hidden" id="rulesMenu" role="menu">
+    <div class="rules-submenu-wrap">
+      <button type="button" class="rules-menu-item rules-has-sub" id="btnTablesToggle" aria-expanded="false">
+        <span>Tablas</span><span>▸</span>
+      </button>
+      <div class="rules-submenu hidden" id="tablesSubmenu">
+        <button type="button" class="rules-menu-item" data-rule-section="tabla_hechizos">Hechizos</button>
+        <button type="button" class="rules-menu-item" data-rule-section="tabla_plegarias">Plegarias</button>
+        <button type="button" class="rules-menu-item" data-rule-section="tabla_habilidades">Habilidades</button>
+        <button type="button" class="rules-menu-item" data-rule-section="tabla_talentos">Talentos</button>
+        <button type="button" class="rules-menu-item" data-rule-section="tabla_heridas">Tablas de heridas</button>
+        <button type="button" class="rules-menu-item" data-rule-section="tabla_vestigios">Vestigios</button>
+      </div>
+    </div>
+    <button type="button" class="rules-menu-item" data-rule-section="movimiento">Movimiento</button>
+    <button type="button" class="rules-menu-item" data-rule-section="combate">Combate</button>
+    <button type="button" class="rules-menu-item" data-rule-section="disparo">Disparo</button>
+    <button type="button" class="rules-menu-item" data-rule-section="magia">Magia</button>
+    <button type="button" class="rules-menu-item" data-rule-section="bandas">Bandas</button>
+    <button type="button" class="rules-menu-item" data-rule-section="habilidades">Habilidades</button>
+    <button type="button" class="rules-menu-item" data-rule-section="partida">Partida</button>
+  </div>
+</div>
+       <button id="btnOpenData" type="button" class="btn btn-secondary">
+          <span class="btn-icon" aria-hidden="true">⇄</span>
+          <span>Datos CSV</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnSaveWarband">Guardar banda</button>
+     <select id="savedWarbandsSelect" class="btn btn-secondary" style="max-width: 210px;" aria-label="Bandas guardadas">
+  <option value="">— Bandas guardadas —</option>
+</select>
+        <button type="button" class="btn btn-secondary" id="btnDeleteSavedWarband" title="Borrar banda seleccionada" disabled>🗑</button>
+        <button type="button" class="btn btn-secondary" id="btnExportPdf">Exportar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="status-strip" aria-label="Resumen de presupuesto y validaciones">
+    <div class="status-inner">
+      <div class="budget-summary">
+        <div class="budget-numbers">
+          <span class="budget-spent-wrap">
+            <strong id="totalSpent">0</strong>
+            <span class="muted">/ <span id="budgetDisplay">150</span> mo</span>
+          </span>
+          <span id="budgetRemaining" class="remaining-pill ok">150 mo libres</span>
+        </div>
+        <div class="budget-bar" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" id="budgetProgressWrap">
+          <div id="budgetProgressBar" class="budget-bar-fill"></div>
+        </div>
+        <div class="quick-counts">
+          <span class="count-chip">Total: <strong id="countTotal">0</strong></span>
+          <span class="count-chip">Héroes: <strong id="countHeroes">0</strong></span>
+          <span class="count-chip">Esbirros: <strong id="countEsbirros">0</strong></span>
+          <span class="count-chip">Disparo: <strong id="countDisparo">0</strong></span>
+          <span class="count-chip">Combate: <strong id="countCombate">0</strong></span>
+        </div>
+      </div>
+
+      <div id="validationGrid" class="validation-grid" aria-live="polite">
+        <!-- Generado dinámicamente -->
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="panel catalog-panel" aria-labelledby="catalogTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="catalogTitle">Catálogo de Unidades</h2>
+          <p class="panel-subtitle">Pulsa «Añadir» para reclutar o toca una habilidad para ver su explicación</p>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filtrar unidades">
+          <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+          <button type="button" class="tab-btn" data-filter="heroe" role="tab" aria-selected="false">Héroes</button>
+          <button type="button" class="tab-btn" data-filter="esbirro" role="tab" aria-selected="false">Esbirros</button>
+          <button type="button" class="tab-btn" data-filter="disparo" role="tab" aria-selected="false">Disparo</button>
+          <button type="button" class="tab-btn" data-filter="combate" role="tab" aria-selected="false">Combate</button>
+        </div>
+        <input id="catalogSearch" type="search" class="search-input" placeholder="Buscar unidad, habilidad o equipo..." aria-label="Buscar unidad, habilidad o equipo" />
+      </div>
+
+      <div id="catalogContainer" class="catalog-list">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+
+    <section class="panel roster-panel" aria-labelledby="rosterTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="rosterTitle">Tu Banda</h2>
+          <p class="panel-subtitle">Compra equipo/habilidades de pago y revisa las validaciones en vivo</p>
+        </div>
+        <div class="roster-head-actions">
+          <button id="btnClearRoster" type="button" class="btn btn-ghost btn-sm" title="Eliminar todas las miniaturas de la banda">
+            Vaciar banda
+          </button>
+        </div>
+      </div>
+
+      <div id="rosterContainer" class="roster-list">
+        <!-- Generado dinámicamente -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Tu lista y las últimas copias CSV se guardan automáticamente en este navegador para funcionar sin conexión.
+    </p>
+  </footer>
+
+  <!-- Modal: Datos CSV / Google Sheets -->
+  <div id="dataModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="dataModalTitle">Fuente de datos (Google Sheets CSV)</h3>
+          <p class="modal-subtitle">Conecta tus hojas publicadas como CSV (tropas y descripciones de habilidades).</p>
+        </div>
+        <button type="button" class="modal-close" data-close="dataModal" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="dataAlert" class="inline-alert hidden" role="status"></div>
+
+        <div class="form-group">
+          <label for="csvUrlInput">1. URL CSV de Bandas / Tropas</label>
+          <div class="url-row">
+            <input
+              id="csvUrlInput"
+              type="url"
+              placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
+              autocomplete="off"
+            />
+            <button id="btnFetchCsv" type="button" class="btn btn-primary">Cargar URL</button>
+          </div>
+          <p class="field-hint">
+            En Google Sheets: <em>Archivo → Compartir → Publicar en la web → Hoja → CSV</em>. Se aceptan también enlaces <code>/edit#gid=...</code>.
+          </p>
+        </div>
+
+        <div class="data-actions-row">
+          <button id="btnUseCached" type="button" class="btn btn-secondary btn-sm">
+            Usar copia local guardada
+          </button>
+          <button id="btnLoadSample" type="button" class="btn btn-secondary btn-sm">
+            Recargar hoja oficial
+          </button>
+          <button id="btnDownloadTemplate" type="button" class="btn btn-ghost btn-sm">
+            Descargar plantilla bandas CSV
+          </button>
+        </div>
+
+        <hr class="modal-divider" />
+
+        <div class="form-group">
+          <label for="abilitiesCsvUrlInput">2. URL CSV de Habilidades (<code>Habilidad, Efecto</code>)</label>
+          <div class="url-row">
+            <input
+              id="abilitiesCsvUrlInput"
+              type="url"
+              placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv"
+              autocomplete="off"
+            />
+            <button id="btnFetchAbilitiesCsv" type="button" class="btn btn-secondary">Cargar</button>
+          </div>
+          <p id="abilitiesSourceInfo" class="field-hint">
+            Si lo dejas vacío, se usa el diccionario interno <code>ABILITIES_DICTIONARY</code> de <code>app.js</code>.
+          </p>
+          <div class="data-actions-row">
+            <button id="btnDownloadAbilitiesTemplate" type="button" class="btn btn-ghost btn-sm">
+              Descargar plantilla habilidades CSV
+            </button>
+            <button id="btnClearAbilitiesCache" type="button" class="btn btn-ghost btn-sm">
+              Usar solo diccionario interno
+            </button>
+          </div>
+        </div>
+
+        <details class="advanced-csv">
+          <summary>Opción alternativa: pegar CSV o subir archivo .csv</summary>
+          <div class="advanced-csv-body">
+            <div class="form-group">
+              <label for="csvFileInput">Subir archivo CSV de bandas</label>
+              <input id="csvFileInput" type="file" accept=".csv,text/csv" />
+            </div>
+            <div class="form-group">
+              <label for="csvRawInput">O pegar contenido CSV de bandas directamente</label>
+              <textarea id="csvRawInput" rows="6" placeholder="Banda,Nombre,Tipo,Coste,Max,Mov,Atq,Imp,Res,Her,Disparo,Habilidades,Equipo_y_coste"></textarea>
+            </div>
+            <button id="btnParseRawCsv" type="button" class="btn btn-secondary btn-sm">Aplicar CSV pegado</button>
+          </div>
+        </details>
+
+        <details class="schema-help" id="loadedAbilitiesDetails">
+          <summary id="loadedAbilitiesSummary">Ver todas las habilidades cargadas</summary>
+          <div class="schema-help-body">
+            <input id="abilitiesGlossarySearch" type="search" class="search-input" placeholder="Filtrar habilidad o efecto..." aria-label="Filtrar habilidades cargadas" />
+            <div id="abilitiesGlossaryList" class="abilities-glossary-list"></div>
+          </div>
+        </details>
+
+        <details class="schema-help">
+          <summary>Formato de columnas recomendado para Google Sheets</summary>
+          <div class="schema-help-body">
+            <p><strong>Hoja de Bandas:</strong></p>
+            <code>Banda, Nombre, Tipo, Coste, Max, Mov, Atq, Imp, Res, Her, Disparo, Habilidades, Equipo_y_coste</code>
+            <ul>
+              <li><strong>Banda</strong>: agrupa las unidades en el selector superior (Humanos por defecto).</li>
+              <li><strong>Tipo</strong>: <code>Héroe</code> o <code>Esbirro</code>.</li>
+              <li><strong>Max</strong>: si es menor de <code>99</code>, se muestra delante del nombre como <code>0-X</code> (ej. <code>0-1</code>, <code>0-2</code>, <code>0-4</code>).</li>
+              <li><strong>Disparo</strong>: <code>Si</code> / <code>No</code>.</li>
+              <li><strong>Habilidades</strong>: separadas por coma. <code>Inferior</code> cuenta como 0,5 esbirros; <code>Monstruo</code> cuenta como 1 Héroe.</li>
+              <li><strong>Equipo_y_coste</strong>: lista separada por <code>,</code> (o <code>;</code>) con formato <code>Nombre:coste</code>.</li>
+            </ul>
+            <p><strong>Hoja de Habilidades (segunda pestaña):</strong></p>
+            <code>Habilidad, Efecto</code> (o cualquier dos columnas: nombre y descripción)
+          </div>
+        </details>
+
+        <div id="cacheInfoBox" class="cache-info-box"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="dataModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Explicación de Habilidad / Equipo -->
+  <div id="abilityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="abilityModalTitle">
+    <div class="modal-card modal-card-compact">
+      <div class="modal-header">
+        <div>
+          <span id="abilityModalKind" class="ability-modal-kind">Habilidad</span>
+          <h3 id="abilityModalTitle">Nombre</h3>
+        </div>
+        <button type="button" class="modal-close" data-close="abilityModal" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="abilityModalBody" class="ability-modal-desc"></p>
+        <p id="abilityModalNote" class="ability-modal-note hidden"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-close="abilityModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Exportar WhatsApp / Discord -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h3 id="exportModalTitle">Exportar lista</h3>
+          <p class="modal-subtitle">Texto listo para pegar en WhatsApp o Discord.</p>
+        </div>
+        <button type="button" class="modal-close" data-close="exportModal" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="exportWarningBanner" class="inline-alert alert-warning hidden"></div>
+
+        <div class="export-controls">
+          <div class="format-switch" role="tablist" aria-label="Formato de exportación">
+            <button type="button" class="tab-btn active" data-export-format="whatsapp" role="tab" aria-selected="true">WhatsApp</button>
+            <button type="button" class="tab-btn" data-export-format="discord" role="tab" aria-selected="false">Discord</button>
+          </div>
+          <label class="checkbox-inline">
+            <input id="exportIncludeStats" type="checkbox" checked />
+            <span>Incluir atributos y habilidades base</span>
+          </label>
+        </div>
+
+        <textarea id="exportPreview" class="export-textarea" rows="16" readonly aria-label="Vista previa de exportación"></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <span id="copyFeedback" class="copy-feedback" aria-live="polite"></span>
+        <button type="button" class="btn btn-secondary" data-close="exportModal">Cerrar</button>
+        <button id="btnCopyExport" type="button" class="btn btn-primary">Copiar al portapapeles</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div class="modal-backdrop hidden" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+  <div class="modal rules-modal-dialog">
+    <div class="modal-header">
+      <div>
+        <div class="modal-eyebrow" id="rulesModalEyebrow">VESTIGIOS · Reglamento 0.2</div>
+        <h2 id="rulesModalTitle">Reglas</h2>
+      </div>
+      <button type="button" class="btn-icon-only" data-close="rulesModal" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body rules-modal-body" id="rulesModalBody"></div>
+  </div>
+</div>
+  <script src="app.js"></script>
+</body>
+</html>
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game-badge {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}

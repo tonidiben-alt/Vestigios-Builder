@@ -1,0 +1,37 @@
+Habilidad,Efecto
+2 Armas,Esta miniatura tiene +1 ataque.
+Absorber,"Si causa al menos 1 herida a una miniatura enemiga en combate, puedes recuperar 1 herida."
+Ajeno,No puede interactuar con los Vestigios
+Alcance 1,"Aumenta en 1"" el alcance de los ataques cuerpo a cuerpo de la miniatura."
+Arcabuz,"Alcance 12"", Fuerza, 4 dados de Ataque"
+Armadura,"Permite repetir un dado fallido en las tiradas de Resistencia, siempre que no sea un 1 natural. Además, reduce en 1"" la distancia recorrida al correr o cargar."
+Arco,"Alcance 18"", 3 dados de Ataque."
+Ballesta,"Alcance 15"", 4 dados de Ataque."
+Brutal,Cada 6 natural en la tirada de Impacto causa 2 impactos en lugar de 1.
+Cruel,Esta miniatura obtiene +1 ataque al combatir contra una miniatura que ya esté herida.
+Destreza,Esta miniatura no sufre penalización al disparar después de moverse.
+Duro,Repite los resultados naturales de 1 en las tiradas de Resistencia.
+Escalar,Obtiene +1 a todas las tiradas de trepar.
+Escudo,"Cuando una miniatura ataca a esta miniatura, puede obligar al atacante a repetir uno de sus dados de Impacto exitosos, siempre que no sea un 6 natural."
+Esquiva,El oponente tiene −1 a sus tiradas de Impacto contra esta miniatura.
+Etéreo,Puede atravesar cualquier elemento de escenografía sin restricción. Su movimiento debe acabar en terreno válido.
+Explorar,"Aumenta la distancia de despliegue de esta miniatura hasta a 12"" del borde. "
+Firme,Ignora la penalizacion al correr y cargar de Armadura
+Fuerza,Aumenta en 1 la dificultad de las tiradas de Resistencia contra los impactos causados por esta miniatura.
+Furia,"Si la miniatura puede cargar a uno o varios enemigos, está obligada a hacerlo. "
+Furtivo,Otorga 1 ataque adicional al estar en superioridad numérica en combate contra una miniatura. Una miniatura solo puede recibir un ataque furtivo por turno.
+Honda,"Alcance 12"", Destreza, 2 dados de ataque"
+Inferior,Cuenta como medio esbirro a efectos de composición de banda. No puede interactuar con Vestigios.
+Infundir,"Hechizo: Las miniaturas aliadas a 6"" o menos de esta miniatura pierden la habilidad Torpe."
+Invento,"Otorga +1"" de alcance a todas las ballestas y arcabuces de la banda, incluso si el ingeniero está fuera de combate."
+Lanza,Los enemigos no obtienen ninguna ventaja al cargar contra esta miniatura.
+Monstruo,Cuenta como un héroe el lugar de como un esbirro a efectos de composición de la banda. No puede interactuar con Vestigios.
+Ralentizado,"Reduce en 1"" la distancia que la miniatura puede recorrer al Correr o Cargar."
+Preciso,"Después de realizar una tirada de Impacto, permite aumentar en 1 el resultado de uno de sus dados."
+Pistola,"Alcance 9"", 4 dados de Ataque. No aplica el penalizador por mover y disparar."
+Superviviente,"Si la miniatura queda fuera de combate, permite repetir la tirada de secuelas de héroe."
+Talento,Este héroe es reclutado con un talento a elegir de la lista de talentos. 
+Terrestre,No puede trepar.
+Torpe,No puede correr. 
+Veneno,"Por cada herida que sufra una miniatura a causa de un ataque con Veneno, tira un dado. Con un resultado de 4+ evita sufrir una herida adicional."
+Volar,"Puede desplazarse en cualquier dirección, también verticalmente, y superar obstáculos o miniaturas. Su movimiento debe acabar en terreno válido."
